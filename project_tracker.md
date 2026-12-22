@@ -60,7 +60,7 @@
 
 ## Homelab & AI Infrastructure
 
-Hardware setup, topology and constraints are in the [I1 details](#i1--quant-homelab-latency-lab--cluster). The weekly lab checklist is split between [first_8_weeks_plan.md](study_plans/first_8_weeks_plan.md) and [year_plan.md](study_plans/year_plan.md).
+Hardware setup, topology and constraints are in the [I1 details](#i1--quant-homelab-latency-lab--cluster). The weekly lab checklist is split between [first_8_weeks_plan.md](https://github.com/Jisobe/quant_journey/blob/main/study_plans/first_8_weeks_plan.md) and [year_plan.md](https://github.com/Jisobe/quant_journey/blob/main/study_plans/year_plan.md).
 
 | ID | Project | Summary | Status | Repo |
 | --- | --- | --- | --- | --- |
@@ -79,7 +79,7 @@ Hardware setup, topology and constraints are in the [I1 details](#i1--quant-home
 | N3 | Network Telemetry Anomaly Detection | Streaming anomaly/changepoint detection and forecasting on latency, loss and error rates | Idea | — |
 | N4 | Log Anomaly Detection | Reproduce or extend DeepLog on Loghub (BGL/Thunderbird) | Idea | — |
 | N5 | Ticket Triage + RAG Remediation | Classify and route tickets/alerts with an agent; retrieve resolution guidance | Idea | — |
-| N6 | Wired Network Fault Diagnosis (SOFI) | Hybrid ML + RAG: a classifier predicts the router/switch fault type (link down, cabling, line card, etc.), and RAG generates troubleshooting-grounded remediation. | In Progress | — |
+| N6 | Wired Network Fault Diagnosis (SOFI) | Hybrid ML + RAG: a classifier predicts the router/switch fault type (link down, cabling, line card, etc.), and RAG generates troubleshooting-grounded remediation. | In progress | [repo](https://github.com/Jisobe/net_detect) |
 | N7 | 5G/RAN Root-Cause Diagnosis (TeleLogs) | RAG assistant for wireless faults (interference, handover failures, misconfiguration) grounded in the GSMA/3GPP standards corpus | Idea | — |
 | N8 | Telecom Standards RAG Q&A (TeleQnA) | RAG over the 3GPP corpus, benchmarked against TeleQnA. | Idea | — |
 | N9 | Network Intrusion Detection | ML/DL attack classifier on CICIDS2017 / UNSW-NB15 | Idea | — |
@@ -111,7 +111,7 @@ Hardware setup, topology and constraints are in the [I1 details](#i1--quant-home
 | ID | Project | Summary | Status | Repo |
 | --- | --- | --- | --- | --- |
 | P1 | Garden / Plant Guru | Garden planning, companion plants, sensors, watering, yield tracking, levels, community | Idea | — |
-| P2 | Collection Tracker (Mybrary) | Library of books, board games and games with ratings; scan boxes/spines to add; track location | Idea | — |
+| P2 | Collection Tracker (Mybrary) | Library of books, board games and games with ratings; scan boxes/spines to add; track location | Idea | [repo](https://github.com/Jisobe/mybrary) |
 | P3 | Craft / Project Tracker | Stitch count, colors, yarn, patterns, brands, recipient; supply inventory and trading | Idea | — |
 | P4 | Task Manager | Scope not defined yet | Idea | — |
 | P5 | Budget App | Scope not defined yet | Idea | — |
@@ -123,14 +123,14 @@ Hardware setup, topology and constraints are in the [I1 details](#i1--quant-home
 | --- | --- | --- | --- | --- |
 | GM1 | D&D Tracker | Characters, table state, map/character generators, live map mat, selectable assistance level | Idea | — |
 | GM2 | Board Game State Saver | Camera snapshots save the board state and player stats so a game can be packed up and reset later | Idea | — |
-| GM3 | Yahtzee / Farkle Aide | Reads dice, shows large-print results and valid boxes, totals score; accessibility focus | Idea | — |
+| GM3 | Yahtzee / Farkle Aide | Reads dice, shows large-print results and valid boxes, totals score; accessibility focus | Idea | [repo](https://github.com/Jisobe/JenniferIsobe-CS898BA-Project) |
 | GM4 | Multi-Location Chess | Scope not defined yet | Idea | — |
 
 ## Medical
 
 | ID | Project | Summary | Status | Repo |
 | --- | --- | --- | --- | --- |
-| MD1 | Health Care Charting System | Patient history with an ML model to flag trends and indicators | Idea | — |
+| MD1 | Health Care Charting System | Patient history with an ML model to flag trends and indicators | Idea | [repo](https://github.com/Jisobe/cs665_project3) |
 | MD2 | Blood Loss Estimator | Track blood loss from OR feeds (sponges, collection devices, floor) | Idea | — |
 | MD3 | Surgical Tool Detection & Tracking | PyTorch + OpenCV classifier to track which instruments are used and that all leave the OR | Idea | — |
 | MD4 | Surgical Scene Segmentation | Semantic segmentation of tissue in surgical footage | Idea | — |
@@ -146,7 +146,7 @@ Hardware setup, topology and constraints are in the [I1 details](#i1--quant-home
 
 ## Roadmaps & Recommendations
 
-These are kept from the notes in `projects.md`. The scheduled 12-month version is in [study_plans/year_plan.md](study_plans/year_plan.md).
+These are kept from the notes in `projects.md`. The scheduled 12-month version is in [study_plans/year_plan.md](https://github.com/Jisobe/quant_journey/blob/main/study_plans/year_plan.md).
 
 **Quant dev focus (year plan):** Q0 + I1 (Phase 1) → Q1 (Phase 2) → Q2 + Q3 (Phase 3) → Q4 and Q9 as stretches, with Q5 optional. Q10 runs alongside as ECON 803 coursework (break and spring); Q11 is an unscheduled follow-on. Q1 comes first because it's the project most firms expect to see.
 **Quant research/thesis:** Combine Q4 + Q3 (a low-latency pipeline plus a realistic simulator to test it in). To keep research open, do Q6 instead, with strong statistical discipline.
@@ -171,7 +171,7 @@ These are kept from the notes in `projects.md`. The scheduled 12-month version i
 ## Project Details
 
 ### Q0 · C++ Foundations Repo & Market-Data Metrics Engine
-*Merged from:* the first-8-weeks C++ course project, stages 1–3 of the "market-data processing engine" in `chat_12_mo_plan_detailed.md`, and the Phase 1 core data-structures milestone in `claude_12_mo_plan.md`. Schedule: [first_8_weeks_plan.md](study_plans/first_8_weeks_plan.md) and year plan weeks 9–13.
+*Merged from:* the first-8-weeks C++ course project, stages 1–3 of the "market-data processing engine" in `chat_12_mo_plan_detailed.md`, and the Phase 1 core data-structures milestone in `claude_12_mo_plan.md`. Schedule: [first_8_weeks_plan.md](https://github.com/Jisobe/quant_journey/blob/main/study_plans/first_8_weeks_plan.md) and year plan weeks 9–13.
 - **Repo:** `cpp-quant-development/` with `week-01/` … `week-08/` and `projects/market-data-engine/`.
 - **Why it fits:** it mirrors your monitoring platform (data comes in, events are parsed and processed, metrics are calculated, results are reported), applied to market data.
 - **Capstone (week 8):** CSV market data → parser → validation → event storage → metrics engine → summary report and per-symbol statistics. Covers bid-ask spread, mid-price, average and maximum spread, and handling malformed data without crashing.
@@ -221,7 +221,7 @@ These are kept from the notes in `projects.md`. The scheduled 12-month version i
 - **Report:** Orders/sec; latency at p50, p99 and p99.9 (Google Benchmark or HdrHistogram); `perf stat` cache misses; memory usage; correctness under load.
 - **Deliverable:** A "v1 to v5" writeup of what each change bought and why. This is what interviewers ask about.
 - **Start reading at:** `include/ob/book_v1.hpp` (rules comment), then `tests/test_book.cpp`. The repo also has `tests/diff_test.py`, `ob_bench`, `ob_replay` and `RESULTS.md`.
-- **Plan:** the full six-week plan (v1 baseline → v2 layout → v3 tuning → v4 tail latency → SPSC queue → publish), with its definition of done, results table, resume bullets, interview questions and cut order, is in [year_plan.md Phase 2](study_plans/year_plan.md#phase-2-become-a-trading-systems-engineer-feb--apr-2027).
+- **Plan:** the full six-week plan (v1 baseline → v2 layout → v3 tuning → v4 tail latency → SPSC queue → publish), with its definition of done, results table, resume bullets, interview questions and cut order, is in [year_plan.md Phase 2](https://github.com/Jisobe/quant_journey/blob/main/study_plans/year_plan.md#phase-2-become-a-trading-systems-engineer-feb--apr-2027).
 - **Run it on the lab:** run the engine on bench and drive it from feed/strat over the wire, so you measure real network latency and not just in-process benchmarks (I1 weeks 6–7).
 
 ### Q2 · Market Data Feed Handler & Replay Tool
@@ -274,7 +274,7 @@ These are kept from the notes in `projects.md`. The scheduled 12-month version i
 - Extension: use GARCH volatility forecasts from Q10 (notebook 3) as a pricing input and compare them with historical volatility.
 
 ### Q10 · Time Series Econometrics Notebooks (ECON 803)
-*From:* `chat_spring_study_plan.md` (financial time-series mini-project) and the ECON 803 prep guide PDF (five Python practice projects). Schedule and full topic notes: [study_plans/econ803_prep_plan.md](study_plans/econ803_prep_plan.md).
+*From:* `chat_spring_study_plan.md` (financial time-series mini-project) and the ECON 803 prep guide PDF (five Python practice projects). Schedule and full topic notes: [study_plans/econ803_prep_plan.md](https://github.com/Jisobe/quant_journey/blob/main/study_plans/econ803_prep_plan.md).
 - **One repo** of Jupyter notebooks with short write-ups. A documented time-series portfolio is useful evidence for quant internship applications. Use statsmodels (ARIMA, VAR, cointegration) and `arch` (GARCH), with macro data from FRED and market data from a free source such as Yahoo Finance.
 - **Notebook 0, foundations:** compute OLS by hand in numpy and match statsmodels exactly, including standard errors; simulate heteroskedastic errors to show OLS standard errors mislead, then fix them with robust errors; regress an asset's daily returns on a market index and interpret the intercept, beta, R², p-value and residuals. Starter exercise: download market data, compute log returns, plot rolling volatility, run an ADF test.
 - **Notebook 1, ARMA forecasting:** a monthly macro series (CPI inflation or industrial production) with Box-Jenkins. Difference if needed, fit three ARMA specifications, choose by AIC and residual diagnostics, and compare out-of-sample RMSE against a naive forecast.
@@ -394,7 +394,7 @@ These are kept from the notes in `projects.md`. The scheduled 12-month version i
 - Why: great systems experience.
 
 ### I1 · Quant Homelab (Latency Lab & Cluster)
-*Merged from:* `study_plans/Quant Homelab.md`, the homelab sections of `claude_12_mo_plan.md`, and the k3s cluster, Beowulf-style cluster, "Cluster project", Mini Cloud Platform and Monitoring Stack (formerly I2) entries from `projects.md`. Weekly checklist: lab weeks 1–5 are in [first_8_weeks_plan.md](study_plans/first_8_weeks_plan.md), weeks 6–7 in year plan Phase 2, and week 8 in Phase 3.
+*Merged from:* `study_plans/Quant Homelab.md`, the homelab sections of `claude_12_mo_plan.md`, and the k3s cluster, Beowulf-style cluster, "Cluster project", Mini Cloud Platform and Monitoring Stack (formerly I2) entries from `projects.md`. Weekly checklist: lab weeks 1–5 are in [first_8_weeks_plan.md](https://github.com/Jisobe/quant_journey/blob/main/study_plans/first_8_weeks_plan.md), weeks 6–7 in year plan Phase 2, and week 8 in Phase 3.
 
 Four machines on one wired switch, set up to measure latency the way a trading shop does: an engine under test, a feed that replays market data, a strategy client, and a monitoring node. Use it as a **small low-latency lab** rather than a compute cluster. The goal is understanding the methodology (percentiles, jitter, clock sync), not matching a colo setup.
 
