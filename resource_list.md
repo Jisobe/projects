@@ -1,7 +1,5 @@
 # Resource List
 
-Books, lectures, videos and websites from `books.md`, `RESOURCES.md` and `subjects.xlsx`, sorted into the subject areas used in `subjects.xlsx`. Edition is left blank where it is not yet known. Anything marked **verify** in Notes is a title or author I couldn't confirm from the original entry.
-
 ---
 
 ## Math
@@ -12,12 +10,15 @@ Books, lectures, videos and websites from `books.md`, `RESOURCES.md` and `subjec
 | Calculus | Book | Calculus: Early Transcendentals | James Stewart | | **verify** author (Briggs/Cochran and Anton also use this title) |
 | Calculus | Book | Calculus Made Easy | Silvanus P. Thompson | | |
 | Diff Eq | YouTube | Professor Dave Explains | Professor Dave | | |
+| Discrete Math/Structures | | | | | |
 | Geometry | YouTube | Prime Newtons | | | |
+| Graph Theory | | | | | |
 | Linear Algebra | Book | Linear Algebra | Jim Hefferon | | Free online textbook |
 | Linear Algebra | Book | Linear Algebra Done Right | Sheldon Axler | | |
 | Linear Algebra | Book | Introduction to Linear Algebra | Gilbert Strang | | |
 | Linear Algebra | Lecture (OCW) | MIT 18.06 Linear Algebra | Gilbert Strang | | |
 | Linear Algebra | YouTube | Kimberly Brehm | Kimberly Brehm | | |
+| Number Theory | | | | | |
 | Probability | Book | Introduction to Probability | Joseph Blitzstein, Jessica Hwang | | |
 | Probability | Book | A First Course in Probability | Sheldon Ross | | |
 | Probability | Book | Fifty Challenging Problems in Probability | Frederick Mosteller | | |
@@ -29,6 +30,7 @@ Books, lectures, videos and websites from `books.md`, `RESOURCES.md` and `subjec
 | Statistics | Book | All of Statistics | Larry Wasserman | | |
 | Statistics | YouTube | Dr. Trefor Bazett | Trefor Bazett | | |
 | Statistics | Website | [Penn State Online Statistics](https://online.stat.psu.edu/) | Penn State | | Free statistics refreshers (ECON 803 prep) |
+| Stochastic Calculus | | | | | |
 | Vector & Tensor Analysis | Book | Vector and Tensor Analysis | | | **verify** author (several books use this title, e.g. Borisenko & Tarapov, Lass) |
 
 ## CS
@@ -69,6 +71,8 @@ Books, lectures, videos and websites from `books.md`, `RESOURCES.md` and `subjec
 | Software Design | Website | CodeCrafters | | | Project-based learning platform (codecrafters.io) |
 | System Design | Book | Designing Data-Intensive Applications | Martin Kleppmann | | |
 
+- **CS:** Ansible, AWS, Azure, C, CD/CI, Chef, Cloud Computing, Computer Vision (VizWiz dataset only), Computers, Cryptography, Cybersecurity (datasets only), Data Structures and Algorithms, Datadog, Docker, ELK stack, Ethical Hacking, Google Cloud, Grafana, Haskell, Interpreter, Java, Jenkins, Kubernetes, Linux, Neural Networks, NoSQL, Operating Systems, Oracle, Pentesting, PostgreSQL, Programming Language Concepts, Programming Paradigms, Prolog, Proxmox, Puppet, Python, Red Hat, Robotics, Rust, Terraform, Unix, Virtual Machines, WebGL, Windows, Write a language, programming paradigms, functional programming, OOP, logic programming, compilers, shells, kernels, CPUs, Traefik, Qiskit, Cirq, databases, machine learning
+
 ## Fin
 
 | Subject | Format | Title | Author | Edition | Notes |
@@ -102,6 +106,8 @@ Books, lectures, videos and websites from `books.md`, `RESOURCES.md` and `subjec
 | Interview Prep | Website | tquantvault.org | | | **verify** URL |
 | Interview Prep | Program | HRT Algo University | Hudson River Trading | | Public learning program; check what's currently offered |
 
+- **Fin:** Day trading (Economics so far has only econometrics and time-series resources)
+
 ## Electronics & Engineering
 
 | Subject | Format | Title | Author | Edition | Notes |
@@ -114,6 +120,8 @@ Books, lectures, videos and websites from `books.md`, `RESOURCES.md` and `subjec
 | Machining | Book | Machinery's Handbook | Erik Oberg et al. | | |
 | Machining | Book | Metalworking: Doing It Better | Tom Lipton | | |
 | Lab Instrumentation | Book | Building Scientific Apparatus | John H. Moore, Christopher C. Davis, Michael A. Coplan | | |
+
+- **Quantum:** Computing, Mechanics, Physics, embedded systems, FPGA, statics, dynamics, kinematics, electronics, electrical engineering,
 
 ## Geophysics
 
@@ -153,18 +161,13 @@ These are the public datasets named in [project_tracker.md](project_tracker.md).
 
 ---
 
-### Not yet covered
+### Reading Topics
 
-Every `subjects.xlsx` subject that doesn't have a resource yet:
-
-- **Math:** Discrete Math, Stochastic Calc, Number Theory, Graph Theory
-- **CS:** AI, Ansible, AWS, Azure, C, CD/CI, Chef, Cloud Computing, Computer Vision (VizWiz dataset only), Computers, Cryptography, Cybersecurity (datasets only), Data Structures and Algorithms, Datadog, Docker, ELK stack, Ethical Hacking, Google Cloud, Grafana, Haskell, Interpreter, Java, Jenkins, Kubernetes, Linux, Neural Networks, NoSQL, Operating Systems, Oracle, Pentesting, PostgreSQL, Programming Language Concepts, Programming Paradigms, Prolog, Proxmox, Puppet, Python, Red Hat, Robotics, Rust, Terraform, Unix, Virtual Machines, WebGL, Windows, Write a language
-- **Fin:** Day trading (Economics so far has only econometrics and time-series resources)
-- **Quantum:** Computing, Mechanics, Physics
-- **Other:** Graphic Design, Copywriting, Intellectual Property, Licensing
-
-### Topics wanted
-
-The first line of `books.md` lists topics to find resources for. Some overlap with the subjects above.
-
-statics · dynamics · kinematics · electronics · electrical engineering · Babbage's analytical engine · Fortran · Pascal · Ada · calculus · linear algebra · statistics · programming paradigms · functional programming · OOP · logic programming · compilers · shells · kernels · CPUs · Traefik · Qiskit · Cirq · databases · machine learning · embedded systems · FPGA
+- Babbage's analytical engine
+- Fortran
+- Pascal
+- Ada
+- Graphic Design
+- Copywriting
+- Intellectual Property
+- Licensing

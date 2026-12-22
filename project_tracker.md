@@ -1,7 +1,5 @@
 # Project Tracker
 
-This list consolidates `projects.md`, with duplicates and near-duplicates merged. The tables at the top are for tracking. The **Project Details** section below them keeps the full scope of each project.
-
 **Status values:** `Idea` · `Planned` · `In progress` · `Done` · `Parked`
 
 **Repo:** replace `—` with a link, e.g. `[repo](https://github.com/you/project)`.
@@ -81,9 +79,9 @@ Hardware setup, topology and constraints are in the [I1 details](#i1--quant-home
 | N3 | Network Telemetry Anomaly Detection | Streaming anomaly/changepoint detection and forecasting on latency, loss and error rates | Idea | — |
 | N4 | Log Anomaly Detection | Reproduce or extend DeepLog on Loghub (BGL/Thunderbird) | Idea | — |
 | N5 | Ticket Triage + RAG Remediation | Classify and route tickets/alerts with an agent; retrieve resolution guidance | Idea | — |
-| N6 | Wired Network Fault Diagnosis (SOFI) | Hybrid ML + RAG: a classifier predicts the router/switch fault type (link down, cabling, line card, etc.), and RAG generates troubleshooting-grounded remediation. **Current primary proposal** | Idea | — |
+| N6 | Wired Network Fault Diagnosis (SOFI) | Hybrid ML + RAG: a classifier predicts the router/switch fault type (link down, cabling, line card, etc.), and RAG generates troubleshooting-grounded remediation. | In Progress | — |
 | N7 | 5G/RAN Root-Cause Diagnosis (TeleLogs) | RAG assistant for wireless faults (interference, handover failures, misconfiguration) grounded in the GSMA/3GPP standards corpus | Idea | — |
-| N8 | Telecom Standards RAG Q&A (TeleQnA) | RAG over the 3GPP corpus, benchmarked against TeleQnA. **Current backup #2** | Idea | — |
+| N8 | Telecom Standards RAG Q&A (TeleQnA) | RAG over the 3GPP corpus, benchmarked against TeleQnA. | Idea | — |
 | N9 | Network Intrusion Detection | ML/DL attack classifier on CICIDS2017 / UNSW-NB15 | Idea | — |
 
 ## AI / ML
