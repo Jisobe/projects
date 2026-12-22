@@ -2,7 +2,7 @@
 
 **Status values:** `Idea` · `Planned` · `In progress` · `Done` · `Parked`
 
-**Repo:** replace `—` with a link, e.g. `[repo](https://github.com/you/project)`.
+**Repo:** links to the project's repo once one exists; `—` means none yet.
 
 ---
 
@@ -60,7 +60,7 @@
 
 ## Homelab & AI Infrastructure
 
-Hardware setup, topology and constraints are in the [I1 details](#i1--quant-homelab-latency-lab--cluster). The weekly lab checklist is split between [first_8_weeks_plan.md](https://github.com/Jisobe/quant_journey/blob/main/study_plans/first_8_weeks_plan.md) and [year_plan.md](https://github.com/Jisobe/quant_journey/blob/main/study_plans/year_plan.md).
+Hardware setup, topology and constraints are in the [I1 details](#i1--quant-homelab-latency-lab--cluster).
 
 | ID | Project | Summary | Status | Repo |
 | --- | --- | --- | --- | --- |
@@ -146,38 +146,35 @@ Hardware setup, topology and constraints are in the [I1 details](#i1--quant-home
 
 ## Roadmaps & Recommendations
 
-These are kept from the notes in `projects.md`. The scheduled 12-month version is in [study_plans/year_plan.md](https://github.com/Jisobe/quant_journey/blob/main/study_plans/year_plan.md).
-
 **Quant dev focus (year plan):** Q0 + I1 (Phase 1) → Q1 (Phase 2) → Q2 + Q3 (Phase 3) → Q4 and Q9 as stretches, with Q5 optional. Q10 runs alongside as ECON 803 coursework (break and spring); Q11 is an unscheduled follow-on. Q1 comes first because it's the project most firms expect to see.
 **Quant research/thesis:** Combine Q4 + Q3 (a low-latency pipeline plus a realistic simulator to test it in). To keep research open, do Q6 instead, with strong statistical discipline.
 
 **2–3 year AI-infrastructure/architecture progression:**
-1. I5 Enterprise Local LLM Platform: make it your flagship project and keep expanding it
-2. N1 AI Network Monitoring Assistant: extend your work experience into a portfolio-quality AI application
+1. I5 Enterprise Local LLM Platform: make it my flagship project and keep expanding it
+2. N1 AI Network Monitoring Assistant: extend my work experience into a portfolio-quality AI application
 3. I6 GPU/LLM Inference Benchmark Suite: learn performance measurement and optimization
 4. I4 Distributed Training Cluster (Ray + Kubernetes): hands-on distributed AI infrastructure experience
 5. A1 Cache & Memory Hierarchy Simulator: a strong foundation for computer architecture
 6. G1 CUDA Optimization Projects: GPU programming and performance tuning
 7. A2 CPU Pipeline Simulator: a deeper understanding of processors
-8. A5 FPGA NN Accelerator (if hardware keeps your interest): hardware acceleration
-9. A4 RISC-V CPU (optional): a capstone architecture project if you lean heavily into processor design
+8. A5 FPGA NN Accelerator (if hardware keeps my interest): hardware acceleration
+9. A4 RISC-V CPU (optional): a capstone architecture project if I lean heavily into processor design
 
-**Architecture/systems short list (from `projects.md`), with what each teaches:** A1 locality, cache behavior and memory performance · A2 instruction execution and hazards · A4 RTL and digital design experience · G1 GPU architecture and optimization · A5 bridging hardware and machine learning · S1/S3 how software is translated into efficient machine code · S4 dynamic memory management and performance · G2 comparing CPU, GPU, OpenMP, MPI and CUDA
+**Architecture/systems short list, with what each teaches:** A1 locality, cache behavior and memory performance · A2 instruction execution and hazards · A4 RTL and digital design experience · G1 GPU architecture and optimization · A5 bridging hardware and machine learning · S1/S3 how software is translated into efficient machine code · S4 dynamic memory management and performance · G2 comparing CPU, GPU, OpenMP, MPI and CUDA
 
-**Hardware gap:** None of the homelab machines can give you FPGA/Verilog experience, and none has a discrete GPU. FPGA/Verilog is the single most valuable hands-on skill for the FPGA/ASIC/computer-architecture track, and it maps directly to ECE 338 and the chip-design career path. A4, A5 and Q5 need an FPGA board: Tang Nano (~$25–30) or Digilent Basys 3 (~$150, more resources and better docs). G1 and the GPU parts of Q4 and I6 need Colab or cloud GPU time.
+**Hardware gap:** None of the homelab machines can give me FPGA/Verilog experience, and none has a discrete GPU. FPGA/Verilog is the single most valuable hands-on skill for the FPGA/ASIC/computer-architecture track, and it maps directly to ECE 338 and the chip-design career path. A4, A5 and Q5 need an FPGA board: Tang Nano (~$25–30) or Digilent Basys 3 (~$150, more resources and better docs). G1 and the GPU parts of Q4 and I6 need Colab or cloud GPU time.
 
 ---
 
 ## Project Details
 
 ### Q0 · C++ Foundations Repo & Market-Data Metrics Engine
-*Merged from:* the first-8-weeks C++ course project, stages 1–3 of the "market-data processing engine" in `chat_12_mo_plan_detailed.md`, and the Phase 1 core data-structures milestone in `claude_12_mo_plan.md`. Schedule: [first_8_weeks_plan.md](https://github.com/Jisobe/quant_journey/blob/main/study_plans/first_8_weeks_plan.md) and year plan weeks 9–13.
 - **Repo:** `cpp-quant-development/` with `week-01/` … `week-08/` and `projects/market-data-engine/`.
-- **Why it fits:** it mirrors your monitoring platform (data comes in, events are parsed and processed, metrics are calculated, results are reported), applied to market data.
+- **Why it fits:** it mirrors my monitoring platform (data comes in, events are parsed and processed, metrics are calculated, results are reported), applied to market data.
 - **Capstone (week 8):** CSV market data → parser → validation → event storage → metrics engine → summary report and per-symbol statistics. Covers bid-ask spread, mid-price, average and maximum spread, and handling malformed data without crashing.
 - **Stretch (stages 2 and 4):** a producer-consumer thread-safe queue, concurrent processing, multiple input files, a throughput benchmark, p50/p99 latency, comparing data structures, investigating allocations, profiling bottlenecks.
 - **Market-data features (stage 3):** bid/ask updates, market depth, spread, mid-price, volume and price changes. Full depth is built properly in Q1.
-- **Full engine architecture** (from `chat_12_mo_plan_detailed.md`; stages 2–4 continue into Q1 and Q2):
+- **Full engine architecture** (stages 2–4 continue into Q1 and Q2):
   ```mermaid
   flowchart LR
    A["Market Data Feed"] --> B["Message Parser"]
@@ -188,12 +185,11 @@ These are kept from the notes in `projects.md`. The scheduled 12-month version i
    E --> G["Output / Analytics"]
    F --> G
   ```
-  Stage 1: a basic C++ event processor that reads simulated messages from a file, parses price, quantity, timestamp and symbol, and calculates basic statistics. Stage 2: a streaming architecture with producer and consumer components, a thread-safe queue, concurrent processing and measured throughput. Stage 3: market-data functionality. Stage 4: performance (average and p99 latency, comparing data structures, investigating allocations, profiling bottlenecks). This lets you explain engineering problems from your job and show how you solved a related one in C++.
+  Stage 1: a basic C++ event processor that reads simulated messages from a file, parses price, quantity, timestamp and symbol, and calculates basic statistics. Stage 2: a streaming architecture with producer and consumer components, a thread-safe queue, concurrent processing and measured throughput. Stage 3: market-data functionality. Stage 4: performance (average and p99 latency, comparing data structures, investigating allocations, profiling bottlenecks). This lets me explain engineering problems from my job and show how I solved a related one in C++.
 - **Weeks 9–13:** rebuild a hash map, a ring buffer and a memory pool, and benchmark them with Google Benchmark. This is the Phase 1 milestone: "a clean C++ repo of core data structures with benchmarks."
 - **Deliverables:** source, README with the architecture, example CSV input and sample output, build instructions, unit tests, performance numbers if implemented.
 
 ### Q1 · Limit Order Book & Matching Engine (C++)
-*Merged from:* "Limit order book and matching engine (C++)" and "C++ limit order book and matching engine" (both appeared twice), plus the order book sections of all three 12-month plans.
 - **What an order book is:** the list of all buy and sell orders waiting to trade for one instrument on an exchange, such as one stock or one futures contract. Buyers post bids (the price they'll pay) and sellers post asks (the price they'll accept). Each order has a price and a quantity.
   ```
   ASKS (sellers)
@@ -221,11 +217,10 @@ These are kept from the notes in `projects.md`. The scheduled 12-month version i
 - **Report:** Orders/sec; latency at p50, p99 and p99.9 (Google Benchmark or HdrHistogram); `perf stat` cache misses; memory usage; correctness under load.
 - **Deliverable:** A "v1 to v5" writeup of what each change bought and why. This is what interviewers ask about.
 - **Start reading at:** `include/ob/book_v1.hpp` (rules comment), then `tests/test_book.cpp`. The repo also has `tests/diff_test.py`, `ob_bench`, `ob_replay` and `RESULTS.md`.
-- **Plan:** the full six-week plan (v1 baseline → v2 layout → v3 tuning → v4 tail latency → SPSC queue → publish), with its definition of done, results table, resume bullets, interview questions and cut order, is in [year_plan.md Phase 2](https://github.com/Jisobe/quant_journey/blob/main/study_plans/year_plan.md#phase-2-become-a-trading-systems-engineer-feb--apr-2027).
-- **Run it on the lab:** run the engine on bench and drive it from feed/strat over the wire, so you measure real network latency and not just in-process benchmarks (I1 weeks 6–7).
+- **Plan:** six weeks: v1 baseline → v2 layout → v3 tuning → v4 tail latency → SPSC queue → publish.
+- **Run it on the lab:** run the engine on bench and drive it from feed/strat over the wire, so I measure real network latency and not just in-process benchmarks (I1 weeks 6–7).
 
 ### Q2 · Market Data Feed Handler & Replay Tool
-*Merged from:* two "Market data feed handler and replay tool" entries, the Phase 4 "market-data processing system" in `chat_12_mo_plan.md`, and stages 2–4 of the market-data engine in `chat_12_mo_plan_detailed.md`.
 - Zero-copy parsing of binary market data (Nasdaq TotalView-ITCH samples, Databento historical data; check their terms) into the Q1 book. Verify the book against known snapshots.
 - Replay over UDP multicast between homelab machines. Handle sequence numbers, gap detection and A/B feed arbitration.
 - Use kernel-bypass concepts where possible.
@@ -233,27 +228,24 @@ These are kept from the notes in `projects.md`. The scheduled 12-month version i
 - Handle malformed or missing messages, maintain market state, and recover from interruptions where practical.
 - Producer/consumer architecture: network thread → SPSC queue (from Q1 week 5) → book thread.
 - Lab roles: the replayer runs on feed and the handler on bench. I1 week 6 (synthetic UDP feed with sequence numbers) is the prototype.
-- Plays to your network monitoring experience.
+- Plays to my network monitoring experience.
 
 ### Q3 · Event-Driven Backtester & Market Simulator
-*Merged from:* two "Event-driven backtester" entries and the "Backtesting and simulation infrastructure" thesis topic.
-- Replay historical book data through your own engine. Model queue position, fees, fill models and a configurable signal-to-order latency.
+- Replay historical book data through my own engine. Model queue position, fees, fill models and a configurable signal-to-order latency.
 - Write up how lookahead bias is prevented and why naive backtests overstate returns.
 - Test one simple signal, such as order flow imbalance, or a simple market-making or momentum strategy, and report out-of-sample results honestly. Be rigorous about leakage and transaction costs.
 - Fan parameter sweeps out across the lab's laptops with a Redis work queue or MPI, or as k3s Jobs (I1 week 8). The speedup is modest, but the engineering story is real.
 - Study how simulation realism changes strategy results.
 
 ### Q4 · Low-Latency ML Inference for Market Data
-*Merged from:* two "ML inference optimization" entries, "Low-latency ML inference for market data" and "a small GPU or inference-optimization project".
 - Train a simple model (logistic regression, gradient-boosted trees, or a small MLP/LSTM) on order-book features from Q2/Q3.
 - Optimization path: PyTorch baseline → ONNX Runtime → INT8 quantization → hand-written C++ forward pass with AVX2 intrinsics.
 - Report per-prediction latency (p99/p99.9) and the accuracy lost at each step.
 - Compare GPU batch throughput (Colab/AWS) against CPU single-prediction latency, and explain why trading favors the latter.
 - Thesis version ("best fit for quant dev"): run the model on streaming order book data under tight latency budgets, and compare CPU, GPU and FPGA/quantized implementations on tail latency (p99/p99.9), not just averages. Systems depth combined with ML is rare, and it's what HFT firms look for.
-- Compare the plain, quantized and batched implementations on tail latency. Ties to your MS work. Keep it CPU-based on the lab (no CUDA there), using quantized small models, ONNX Runtime or tree models.
+- Compare the plain, quantized and batched implementations on tail latency. Ties to my MS work. Keep it CPU-based on the lab (no CUDA there), using quantized small models, ONNX Runtime or tree models.
 
 ### Q5 · FPGA Market Data Parser / Price-Level Book
-*Merged from:* two "FPGA stretch project" entries.
 - A small SystemVerilog block (message parser or price-level book), verified in simulation with Verilator or cocotb.
 - Report latency in clock cycles, since determinism is the selling point of FPGAs.
 - Neither the Basys 3 nor the Tang Nano has trading-grade Ethernet, so feed data over UART or stay in simulation, and say so in the README.
@@ -267,14 +259,12 @@ These are kept from the notes in `projects.md`. The scheduled 12-month version i
 - Almgren-Chriss as the classical baseline versus reinforcement learning. Math-heavy, with a research flavor.
 
 ### Q9 · Options Pricing Library
-*From:* the Phase 3 project in `chat_12_mo_plan.md` and Project 3 in `chat_12_mo_plan_detailed.md`. Scheduled as a Phase 4 stretch in the year plan.
 - Implement, in order: Black-Scholes pricing; binomial option pricing; delta, gamma, theta and vega; Monte Carlo pricing; convergence and error comparisons.
 - C++ for the pricing engine, Python for visualization and analysis.
-- Shows you can work with mathematical models, numerical methods and financial concepts. Reference: Hull, *Options, Futures, and Other Derivatives*.
+- Shows I can work with mathematical models, numerical methods and financial concepts. Reference: Hull, *Options, Futures, and Other Derivatives*.
 - Extension: use GARCH volatility forecasts from Q10 (notebook 3) as a pricing input and compare them with historical volatility.
 
 ### Q10 · Time Series Econometrics Notebooks (ECON 803)
-*From:* `chat_spring_study_plan.md` (financial time-series mini-project) and the ECON 803 prep guide PDF (five Python practice projects). Schedule and full topic notes: [study_plans/econ803_prep_plan.md](https://github.com/Jisobe/quant_journey/blob/main/study_plans/econ803_prep_plan.md).
 - **One repo** of Jupyter notebooks with short write-ups. A documented time-series portfolio is useful evidence for quant internship applications. Use statsmodels (ARIMA, VAR, cointegration) and `arch` (GARCH), with macro data from FRED and market data from a free source such as Yahoo Finance.
 - **Notebook 0, foundations:** compute OLS by hand in numpy and match statsmodels exactly, including standard errors; simulate heteroskedastic errors to show OLS standard errors mislead, then fix them with robust errors; regress an asset's daily returns on a market index and interpret the intercept, beta, R², p-value and residuals. Starter exercise: download market data, compute log returns, plot rolling volatility, run an ADF test.
 - **Notebook 1, ARMA forecasting:** a monthly macro series (CPI inflation or industrial production) with Box-Jenkins. Difference if needed, fit three ARMA specifications, choose by AIC and residual diagnostics, and compare out-of-sample RMSE against a naive forecast.
@@ -286,13 +276,12 @@ These are kept from the notes in `projects.md`. The scheduled 12-month version i
 - Feeds into Q3, Q6, Q9, Q11 and N3, and into MSCS quantitative trading research.
 
 ### Q11 · Pairs Trading / Statistical Arbitrage Study
-*From:* the ECON 803 prep guide's note that cointegration is the statistical basis for pairs trading, and that the notebook 5 spread needs real care with look-ahead bias and transaction costs before it means anything for trading.
+*Why:* cointegration is the statistical basis for pairs trading, but the notebook 5 spread needs real care with look-ahead bias and transaction costs before it means anything for trading.
 - Start from the Q10 notebook 5 pair. Re-estimate the hedge ratio only on past data (rolling or expanding windows), trade the z-score spread, and run it through the Q3 backtester with fees, slippage and latency.
 - Test across many pairs and correct for multiple testing. Watch for relationship breakdown: historically stable cointegration doesn't guarantee future profit.
 - Report out-of-sample results honestly. A well-argued negative result is still a good result.
 
 ### A1 · Cache & Memory Hierarchy Simulator
-*Merged from:* Computer Architecture Simulator, Memory Hierarchy Visualizer, Memory Hierarchy Simulator, Cache Simulator (×3) and Cache & Memory Hierarchy Simulator.
 - Why: demonstrates understanding of architecture, and builds skills in cache hierarchy, memory systems and performance engineering.
 - **Hierarchy:** Registers → L1 → L2 → L3 → DRAM → SSD, modeling latency, bandwidth, stalls, prefetching and NUMA (optional).
 - **Cache organizations:** Direct-mapped, 2/4/8-way and fully associative.
@@ -303,7 +292,6 @@ These are kept from the notes in `projects.md`. The scheduled 12-month version i
 - Compare results against published CPU specs. Good preparation for GT.
 
 ### A2 · CPU Pipeline & Branch Predictor Simulator
-*Merged from:* CPU Pipeline Simulator, Pipeline Simulator (×2), 5-Stage RISC-V Pipeline Simulator and Branch Predictor Simulator.
 - Why: a great architecture project that teaches the mechanics behind modern CPUs.
 - **Pipeline:** IF → ID → EX → MEM → WB, with hazard detection, forwarding, stalls and optional speculative execution.
 - **Branch predictors:** Static, 1-bit, 2-bit, tournament, GShare. Run them against benchmark traces.
@@ -312,32 +300,27 @@ These are kept from the notes in `projects.md`. The scheduled 12-month version i
 - Tomasulo's algorithm, reservation stations, reorder buffer and register renaming. An advanced follow-on to A2. These techniques mirror those used in modern high-performance processors.
 
 ### A4 · RISC-V CPU in SystemVerilog on FPGA
-*Merged from:* RISC-V CPU (×3), Build a RISC-V CPU (★★★★★), FPGA ALU and FPGA Cache Controller.
 - Probably the single best architecture project.
 - **Path:** ALU (add, sub, shift, multiply, logic) → single-cycle → multi-cycle → 5-stage pipeline → hazard detection → branch predictor → cache and cache controller (state machines, memory protocols).
 - **Components:** Registers, decoder, memory, control unit.
 - **Learn:** Verilog/SystemVerilog, timing, synthesis. Educational simulators are an option before moving to HDL.
 
 ### A5 · FPGA Matrix Multiply / NN Accelerator
-*Merged from:* FPGA Neural Network Accelerator (×2), FPGA Matrix Multiplier, FPGA accelerator and FPGA Matrix Multiply / AI Accelerator.
 - Multiply → accumulate → ReLU → output, then convolution, in Verilog or VHDL.
 - Compare against CPU and GPU versions.
-- Why: an excellent introduction to AI hardware, and especially good if you end up enjoying digital hardware.
+- Why: an excellent introduction to AI hardware, and especially good if I end up enjoying digital hardware.
 
 ### A6 · AI Accelerator Simulator & Hardware-Aware ML
-*Merged from:* AI Accelerator Simulator and the "Hardware-aware ML" thesis topic.
 - Build a neural accelerator simulator and compare architectures, or build a performance model for mapping workloads onto accelerators.
 - Measure how quantization and compression affect accuracy and latency across hardware.
-- A good thesis fit if you decide against quant.
+- A good thesis fit if I decide against quant.
 
 ### A7 · Real-Hardware Microbenchmarking
-*Merged from:* "Open up the Dell desktop" and "Micro-benchmark the machines against each other".
 - Physically inspect the CPU socket, RAM channels and speed, and the expansion slots.
 - Use `perf` to measure cache hits/misses, branch prediction and memory bandwidth across the different CPUs, then explain why the numbers differ.
 - Related: I1 lab week 4 (quieting the benchmark box). Benchmark only on bench, because the laptops throttle.
 
 ### A8 · Chromebook Coreboot / Firmware Exploration
-*Merged from:* two Coreboot entries.
 - Enable developer mode, explore verified boot and the firmware stages (coreboot + depthcharge), and install Linux.
 - Install real Linux (GalliumOS or a standard distro) on top of coreboot.
 - **Why:** arguably the best "computer architecture" project on the whole list, and basically free. Almost every Chromebook ships with coreboot, and very few consumer devices let you get this close to boot-level firmware without specialized hardware. This is the low-level systems knowledge that separates hardware-literate software engineers from everyone else.
@@ -349,7 +332,6 @@ These are kept from the notes in `projects.md`. The scheduled 12-month version i
 - Treat it as a vintage-computing curiosity and teardown/history project: install a lightweight, period-appropriate OS (Puppy Linux) or restore classic Mac OS X. Don't invest effort beyond curiosity, and keep it off the lab network.
 
 ### G1 · CUDA Performance Lab
-*Merged from:* CUDA Optimization Project, CUDA optimization project, CUDA Performance Laboratory, CUDA Performance Lab and GPU Memory Benchmark.
 - **Kernels:** Matrix multiplication, softmax, convolution, attention, prefix sum, reduction. Compare NumPy, PyTorch and CUDA versions. Optimize the inference of a PyTorch model.
 - **Measure:** Occupancy, warp efficiency, shared memory usage, global memory traffic. Use GPU profiling.
 - **Memory benchmark:** Global, shared, register, constant and texture memory latency/throughput under different access patterns.
@@ -357,26 +339,22 @@ These are kept from the notes in `projects.md`. The scheduled 12-month version i
 - Why: teaches GPU architecture.
 
 ### G2 · Parallel Programming Benchmark Suite
-*Merged from:* Parallel programming benchmark, Parallel Computing Benchmark Suite and Parallel Programming Comparison.
 - Run the same workload in serial C++, OpenMP, MPI and CUDA, and compare scalability. Run the MPI version on the I1 cluster.
 
 ### S1 · Tiny Compiler
-*Merged from:* Compiler, Tiny Compiler and "LLVM Optimization Pass or Small Compiler".
 - Lexer → parser → AST → semantic analysis → optimization → code generation.
 - Targets: bytecode (for S2), LLVM IR or RISC-V assembly.
 - Why: excellent preparation for systems work.
 
 ### S2 · Bytecode Virtual Machine
-- Your own instruction set, stack machine, bytecode interpreter, garbage collection and optimizer.
+- My own instruction set, stack machine, bytecode interpreter, garbage collection and optimizer.
 
 ### S3 · LLVM Optimization Pass
-*Merged from:* LLVM Pass and LLVM compiler pass.
 - Dead code elimination, constant propagation, loop optimization. An introduction to industrial compiler infrastructure.
 
 ### S4 · Custom Memory Allocator
-*Merged from:* three Memory Allocator entries.
 - Why: understand dynamic memory management and performance.
-- Write your own `malloc`. Explore fragmentation, pools, slabs and the buddy allocator.
+- Write my own `malloc`. Explore fragmentation, pools, slabs and the buddy allocator.
 
 ### S6 · Page Replacement Simulator
 - FIFO, LRU, Clock and ARC, compared across workloads.
@@ -394,7 +372,6 @@ These are kept from the notes in `projects.md`. The scheduled 12-month version i
 - Why: great systems experience.
 
 ### I1 · Quant Homelab (Latency Lab & Cluster)
-*Merged from:* `study_plans/Quant Homelab.md`, the homelab sections of `claude_12_mo_plan.md`, and the k3s cluster, Beowulf-style cluster, "Cluster project", Mini Cloud Platform and Monitoring Stack (formerly I2) entries from `projects.md`. Weekly checklist: lab weeks 1–5 are in [first_8_weeks_plan.md](https://github.com/Jisobe/quant_journey/blob/main/study_plans/first_8_weeks_plan.md), weeks 6–7 in year plan Phase 2, and week 8 in Phase 3.
 
 Four machines on one wired switch, set up to measure latency the way a trading shop does: an engine under test, a feed that replays market data, a strategy client, and a monitoring node. Use it as a **small low-latency lab** rather than a compute cluster. The goal is understanding the methodology (percentiles, jitter, clock sync), not matching a colo setup.
 
@@ -421,7 +398,7 @@ The A1181 MacBook stays off the network (A9). At 512 MB of RAM and a 32-bit CPU,
 - **Latency lab:** measure round-trip time and jitter between nodes. Compare TCP, UDP and UDP multicast. Use chrony, or PTP (Q8), for clock sync so one-way numbers mean something.
 - **Tail-latency tuning on bench:** `isolcpus`, CPU pinning, disabling turbo/C-states, IRQ affinity, huge pages. Measure p99/p99.9 before and after; this is exactly what comes up in interviews.
 - **Distributed backtesting (Q3):** fan parameter sweeps out across the laptops with Redis or MPI.
-- **Monitoring:** Prometheus + Grafana on mon for latency percentiles and system metrics during runs. A portfolio-safe mirror of the MTTR/SLA dashboards from your day job, using no employer code or IP.
+- **Monitoring:** Prometheus + Grafana on mon for latency percentiles and system metrics during runs. A portfolio-safe mirror of the MTTR/SLA dashboards from my day job, using no employer code or IP.
 - **General cluster (later):** k3s across the nodes for container orchestration experience (cloud/SRE/DevOps portfolio). MPI/OpenMP across the machines for a Beowulf-style cluster, measuring speedup and communication overhead. The mixed hardware shows real load-balancing and heterogeneity effects, which ties to ECE 794. Further out: distributed storage and a scheduling system.
 
 **Provisioning and containers.** Keep the timed path on bare metal (the engine, the feed receiver and the strategy client) and put everything around it in code or containers. This mirrors how trading firms run the hot path on tuned bare-metal Linux and use containers and Kubernetes for research, backtesting and tooling.
@@ -431,26 +408,26 @@ The A1181 MacBook stays off the network (A9). At 512 MB of RAM and a 32-bit CPU,
 | Ansible (start here) | All four nodes: users, SSH keys, static IPs, chrony, governor and isolcpus settings, node_exporter, toolchains. Rebuilding a wiped laptop becomes one command. | Nothing |
 | Docker | A pinned build image (compiler, flags, libraries), Prometheus and Grafana on mon, backtest workers, CI | Timed engine runs, except in the overhead experiment |
 | k3s | Optional, after the order book works: backtest Jobs and a Redis queue across strat, mon and feed | bench |
-| Terraform | Only if you add a cloud piece, such as a GPU instance for ML tests or a cloud node for comparison | The local lab, which has nothing for it to provision |
+| Terraform | Only if I add a cloud piece, such as a GPU instance for ML tests or a cloud node for comparison | The local lab, which has nothing for it to provision |
 | Packer or cloud-init | Optional: repeatable OS images for fast reinstalls | Not needed at first |
 
 **Experiment: what does containerization cost?** Run the same engine and feed four ways and compare p50, p99 and p99.9:
 1. Bare metal, pinned cores
 2. Docker with `--network host` and `--cpuset-cpus`
 3. Docker on the default bridge network
-4. A Kubernetes pod with Guaranteed QoS (plus the static CPU manager policy if you want to go deeper)
+4. A Kubernetes pod with Guaranteed QoS (plus the static CPU manager policy to go deeper)
 
-Expect host networking to add little and the default bridge to add measurable jitter. Report whatever you find; it shows you understand why firms draw the line where they do.
+Expect host networking to add little and the default bridge to add measurable jitter. Report whatever I find; it shows I understand why firms draw the line where they do.
 
 **Limits**
 - Benchmark only on bench. The laptops' 2-core i3s throttle and share cores, so use them as clients and workers.
 - No machine has a usable GPU (Intel integrated graphics only, no CUDA). Keep ML CPU-based, run local LLMs only at tiny scale, and use cloud credits for GPU work.
-- If a laptop only has Wi-Fi, absolute latencies will be far from real trading hardware. Use wired Ethernet through the switch, and avoid USB Ethernet adapters where you can, because they add jitter.
+- If a laptop only has Wi-Fi, absolute latencies will be far from real trading hardware. Use wired Ethernet through the switch, and avoid USB Ethernet adapters where possible, because they add jitter.
 - Don't fully trust cross-machine timing until the clocks are synced.
 - The Inspirons have 6 GB. A k3s server uses roughly 0.5–1 GB, which fits. Run plain Prometheus, not the full kube-prometheus-stack.
 - Priority: C++ and probability come first. Ansible is in scope, Docker costs little, k3s waits until the order book works, and Terraform comes last. The infrastructure is a differentiator, not a substitute for C++ and probability.
 
-**Upgrades:** desktop RAM to 16–32 GB (the highest value), an SSD for the HP, a gigabit switch and Cat6 cables, chargers for the HP and the 3558 (universal laptop chargers with swappable tips cost about $20–25 and cover the Dell and HP barrel connectors). Do clean OS installs from a USB installer instead of recovering the old Windows logins. Only a BIOS/UEFI supervisor password would block you, and that's rare on consumer Dell/HP hardware unless a previous owner set one.
+**Upgrades:** desktop RAM to 16–32 GB (the highest value), an SSD for the HP, a gigabit switch and Cat6 cables, chargers for the HP and the 3558 (universal laptop chargers with swappable tips cost about $20–25 and cover the Dell and HP barrel connectors). Do clean OS installs from a USB installer instead of recovering the old Windows logins. Only a BIOS/UEFI supervisor password would block me, and that's rare on consumer Dell/HP hardware unless a previous owner set one.
 
 **Repo layout**
 ```
@@ -466,14 +443,13 @@ quant-lab/
 - Network-boot the other machines from the desktop. Teaches bootloader and network-boot architecture, and it's a classic homelab rite of passage.
 
 ### I4 · Distributed ML Training
-*Merged from:* Distributed ML Training Cluster, Distributed Training Cluster (progression list) and the distributed RollCall hyperparameter search.
 - Ray or Dask, Kubernetes, Docker, PyTorch across multiple machines and GPUs.
 - Experiment with data parallelism, model parallelism, gradient accumulation and checkpointing.
-- First workload: redo the 36-config RollCall fish-classifier grid search as a distributed job across the cluster. It's a natural, resume-worthy extension of work you've already done.
+- First workload: redo the 36-config RollCall fish-classifier grid search as a distributed job across the cluster. It's a natural, resume-worthy extension of work I've already done.
 - Why: this is exactly what AI infrastructure engineers do.
 
 ### I5 · AI Infrastructure Lab / Local LLM Platform
-*Merged from:* Local LLM Platform, Enterprise Local LLM Platform, Kubernetes AI Cluster, AI Infrastructure Lab and "Local LLM / AI infrastructure". This is the flagship project: your own enterprise AI platform (think of a mini version of OpenAI Enterprise), a personal cloud-native AI platform you add capabilities to over months or years. Running everything containerized mirrors modern production AI deployments.
+This is the flagship project: my own enterprise AI platform, a personal cloud-native AI platform I add capabilities to over months or years. Running everything containerized mirrors modern production AI deployments.
 - **Demonstrates:** backend, distributed systems, AI, infrastructure, databases, DevOps.
 - **Core:** Django backend, React frontend, local LLMs (Llama, Qwen, Mistral) via Ollama, llama.cpp or vLLM; RAG with a vector database; Redis caching; Celery workers; authentication; file uploads; conversation history; agent support.
 - **Deploy:** Everything containerized on Kubernetes with PostgreSQL, Prometheus and Grafana, plus CI/CD.
@@ -481,7 +457,6 @@ quant-lab/
 - **Constraint:** All machines are CPU-only; the Dell desktop's Intel UHD 630 is integrated and won't meaningfully accelerate inference. The i5-10505 with 8 GB comfortably runs small quantized models (Llama 3.2 3B, Phi-3-mini) via Ollama or llama.cpp, not 7B+, since 8 GB is tight once the OS is counted. It's still useful for learning the deployment and benchmarking workflow. Ties to the local LLM initiative at work.
 
 ### I6 · LLM Inference Benchmark Suite
-*Merged from:* GPU Inference Benchmark Suite and the Ollama cross-device benchmark.
 - Benchmark Llama, Qwen, Mistral and Phi across CPU vs GPU (cloud), quantizations, batch sizes and homelab devices.
 - Measure latency, throughput, memory, GPU utilization, tokens/sec and power. Graph everything.
 - If a discrete GPU is ever available, set up CUDA and compare CPU and GPU inference: concrete experience with exactly the workload AI infrastructure and GPU software roles care about.
@@ -489,21 +464,18 @@ quant-lab/
 
 ### N1 · AI Network Monitoring Assistant
 - A network monitoring and metrics platform with an LLM assistant that answers questions like "Show all SLA violations", "Summarize yesterday's outages", "Predict MTTR" and "Explain this circuit".
-- Later: agents, RAG, forecasting. Extends your work experience into a portfolio project.
+- Later: agents, RAG, forecasting. Extends my work experience into a portfolio project.
 
 ### N2 · RAG Incident Diagnosis Assistant
-*Merged from:* RAG Incident Diagnosis Assistant and RAG for Microservice Incident Diagnosis (ITBench).
 - Retrieve similar past incidents/postmortems to produce a grounded root-cause hypothesis.
 - Use IBM ITBench-Lite Kubernetes/microservice scenarios (alerts, traces, topology, ground-truth root cause).
 
 ### N3 · Network Telemetry Anomaly Detection
-*Merged from:* "ML Anomaly Detection on Network Telemetry" and the "Anomaly detection on network and time-series telemetry" thesis topic.
 - LSTM, Isolation Forest, changepoint detection or forecasting on latency, packet-loss and error-rate data. Flag degradation before it becomes an outage.
-- Possibly the only topic where real production data could be used; check what you're allowed to share.
+- Possibly the only topic where real production data could be used; check what I'm allowed to share.
 - The time-series methods from ECON 803 / Q10 apply directly: stationarity checks, ARIMA baselines, chronological evaluation.
 
 ### N5 · Ticket Triage + RAG Remediation
-*Merged from:* Agentic AI Ticket Triage and IT Support Ticket Triage + RAG Remediation.
 - Classify tickets/alerts by category and priority, and route them with an agent that queries topology and service data.
 - Retrieve resolution guidance via RAG.
 
@@ -517,14 +489,13 @@ quant-lab/
 - Skills: control systems, robotics interfaces, real-time systems.
 
 ### P1 · Garden / Plant Guru
-- **Planning:** Plot layout from a satellite image, companion plants, suggestions for your area, an ML model for the best planting locations.
+- **Planning:** Plot layout from a satellite image, companion plants, suggestions for the local area, an ML model for the best planting locations.
 - **Sensors:** Moisture, nutrient and sun meters; auto-watering; water reminders.
 - **Tracking:** Plant names and locations in the house, long-term yield metrics, recipe suggestions for the harvest.
 - **Levels:** Seedling → Sprout → Plantlet → Guru.
 - **Community:** Plant swapping, advice, posting.
 
 ### P2 · Collection Tracker (Mybrary)
-*Merged from:* Mybrary, Boardgame box scanner and Game tracker/rater.
 - A personal library of books, board games and games, with ratings.
 - Scan box sides/tops or spines to add items without manual entry.
 - Stretch: track physical location for finding items and putting them back.
@@ -559,7 +530,6 @@ quant-lab/
 - Semantic segmentation of tissue in surgical footage. Skills: medical imaging, deep learning.
 
 ### SH2 · Animal-Recognition Gate (Dog Door / Humane Trap)
-*Merged from:* Smart pet recognition dog door and Smart animal recognition live trap.
-- A camera identifies the animal. A dog door opens only for your pet. A humane trap arms only for nuisance animals (opossum, raccoon), not the neighbor's cat.
+- A camera identifies the animal. A dog door opens only for my pet. A humane trap arms only for nuisance animals (opossum, raccoon), not the neighbor's cat.
 - Stretch: identify specific known cats, so that an *unknown* cat is trapped while known ones aren't.
 - Advanced: open the trap if an animal is caught by mistake; a moving camera for better images.

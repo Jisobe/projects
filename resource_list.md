@@ -67,7 +67,7 @@
 | Software Design | Book | A Philosophy of Software Design | John Ousterhout | | |
 | Software Design | Book | Design Patterns: Elements of Reusable Object-Oriented Software | Gamma, Helm, Johnson, Vlissides | | |
 | Software Design | Book | Computer Science Distilled | Wladston Ferreira Filho | | |
-| Software Design | Book | Debugging: The 9 Indispensable Rules | David J. Agans | | **verify** that this is the "Debugging" you meant |
+| Software Design | Book | Debugging: The 9 Indispensable Rules | David J. Agans | | |
 | Software Design | Website | CodeCrafters | | | Project-based learning platform (codecrafters.io) |
 | System Design | Book | Designing Data-Intensive Applications | Martin Kleppmann | | |
 

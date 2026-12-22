@@ -2,7 +2,7 @@
 
 My running backlog of project ideas, from low-latency trading systems to FPGA design, homelab infrastructure and applied ML, plus the books, courses and datasets behind them.
 
-Most of these are still ideas. They're kept here so I can choose what to build next and see how each one connects to my [quant study plan](https://github.com/Jisobe/quant_journey).
+Most of these are still ideas. They're kept here so I can choose what to build next.
 
 ![Status](https://img.shields.io/badge/now_building-Q1_order_book_·_N6_fault_diagnosis-2ea44f)
 ![Focus](https://img.shields.io/badge/focus-quant_dev_·_systems_·_ML-blue)
@@ -50,5 +50,4 @@ Projects link to their own repo once one exists. The order I plan to build them 
 
 ## Related
 
-- [**quant_journey**](https://github.com/Jisobe/quant_journey): my 12-month plan toward quantitative software engineering, which schedules the Quant projects above
 - [**Portfolio**](https://jisobe.github.io/jisobe/): finished projects and background
