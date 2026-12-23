@@ -111,7 +111,7 @@ Hardware setup, topology and constraints are in the [I1 details](#i1--quant-home
 | ID | Project | Summary | Status | Repo |
 | --- | --- | --- | --- | --- |
 | P1 | Garden / Plant Guru | Garden planning, companion plants, sensors, watering, yield tracking, levels, community | Idea | — |
-| P2 | Collection Tracker (Mybrary) | Library of books, board games and games with ratings; scan boxes/spines to add; track location | Idea | [repo](https://github.com/Jisobe/mybrary) |
+| P2 | Collection Tracker (Mybrary) | Library of books, board games and games with ratings; scan boxes/spines to add; track location. Mybrary already catalogs books with shelf locations, and QuestLog (team project) covers board game collections and ratings. | Idea | [repo](https://github.com/Jisobe/mybrary) |
 | P3 | Craft / Project Tracker | Stitch count, colors, yarn, patterns, brands, recipient; supply inventory and trading | Idea | — |
 | P4 | Task Manager | Scope not defined yet | Idea | — |
 | P5 | Budget App | Scope not defined yet | Idea | — |
@@ -151,7 +151,7 @@ Hardware setup, topology and constraints are in the [I1 details](#i1--quant-home
 
 **2–3 year AI-infrastructure/architecture progression:**
 1. I5 Enterprise Local LLM Platform: make it my flagship project and keep expanding it
-2. N1 AI Network Monitoring Assistant: extend my work experience into a portfolio-quality AI application
+2. N1 AI Network Monitoring Assistant: a portfolio-quality AI application for network operations
 3. I6 GPU/LLM Inference Benchmark Suite: learn performance measurement and optimization
 4. I4 Distributed Training Cluster (Ray + Kubernetes): hands-on distributed AI infrastructure experience
 5. A1 Cache & Memory Hierarchy Simulator: a strong foundation for computer architecture
@@ -398,7 +398,7 @@ The A1181 MacBook stays off the network (A9). At 512 MB of RAM and a 32-bit CPU,
 - **Latency lab:** measure round-trip time and jitter between nodes. Compare TCP, UDP and UDP multicast. Use chrony, or PTP (Q8), for clock sync so one-way numbers mean something.
 - **Tail-latency tuning on bench:** `isolcpus`, CPU pinning, disabling turbo/C-states, IRQ affinity, huge pages. Measure p99/p99.9 before and after, and record what each setting changed.
 - **Distributed backtesting (Q3):** fan parameter sweeps out across the laptops with Redis or MPI.
-- **Monitoring:** Prometheus + Grafana on mon for latency percentiles and system metrics during runs. A portfolio-safe mirror of the MTTR/SLA dashboards from my day job, using no employer code or IP.
+- **Monitoring:** Prometheus + Grafana on mon for latency percentiles and system metrics during runs. Add MTTR and SLA dashboards built on the lab's own data.
 - **General cluster (later):** k3s across the nodes for container orchestration experience (cloud/SRE/DevOps portfolio). MPI/OpenMP across the machines for a Beowulf-style cluster, measuring speedup and communication overhead. The mixed hardware shows real load-balancing and heterogeneity effects, which ties to ECE 794. Further out: distributed storage and a scheduling system.
 
 **Provisioning and containers.** Keep the timed path on bare metal (the engine, the feed receiver and the strategy client) and put everything around it in code or containers. This mirrors how trading firms run the hot path on tuned bare-metal Linux and use containers and Kubernetes for research, backtesting and tooling.
@@ -463,8 +463,8 @@ This is the flagship project: my own enterprise AI platform, a personal cloud-na
 - Connects directly to computer architecture, memory systems and AI infrastructure.
 
 ### N1 · AI Network Monitoring Assistant
-- A network monitoring and metrics platform with an LLM assistant that answers questions like "Show all SLA violations", "Summarize yesterday's outages", "Predict MTTR" and "Explain this circuit".
-- Later: agents, RAG, forecasting. Extends my work experience into a portfolio project.
+- A network monitoring and metrics platform with an LLM assistant that answers questions like "Show all SLA violations", "Summarize yesterday's outages", "Predict MTTR" and "Explain this alert".
+- Later: agents, RAG, forecasting.
 
 ### N2 · RAG Incident Diagnosis Assistant
 - Retrieve similar past incidents/postmortems to produce a grounded root-cause hypothesis.
@@ -499,6 +499,7 @@ This is the flagship project: my own enterprise AI platform, a personal cloud-na
 - A personal library of books, board games and games, with ratings.
 - Scan box sides/tops or spines to add items without manual entry.
 - Stretch: track physical location for finding items and putting them back.
+- Starting points: [Mybrary](https://github.com/Jisobe/mybrary) already stores each book's shelf location and loan status. [QuestLog](https://github.com/CS598SeniorDesign/CS598-Project), my senior design team project, already handles board game collections, ratings and play logs, so this project's new work is scanning items in and covering every collection type in one place.
 
 ### P3 · Craft / Project Tracker
 - Stitch count, colors, yarn size, supplies used, recipient, patterns, brands.
