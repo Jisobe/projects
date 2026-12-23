@@ -79,7 +79,7 @@ Hardware setup, topology and constraints are in the [I1 details](#i1--quant-home
 | N3 | Network Telemetry Anomaly Detection | Streaming anomaly/changepoint detection and forecasting on latency, loss and error rates | Idea | — |
 | N4 | Log Anomaly Detection | Reproduce or extend DeepLog on Loghub (BGL/Thunderbird) | Idea | — |
 | N5 | Ticket Triage + RAG Remediation | Classify and route tickets/alerts with an agent; retrieve resolution guidance | Idea | — |
-| N6 | Wired Network Fault Diagnosis (SOFI) | Hybrid ML + RAG: a classifier predicts the router/switch fault type (link down, cabling, line card, etc.), and RAG generates troubleshooting-grounded remediation. | In progress | [repo](https://github.com/Jisobe/net_detect) |
+| N6 | Wired Network Fault Diagnosis (SOFI) | Hybrid ML + RAG: a classifier predicts the router/switch fault type (link down, cabling, line card, etc.), and RAG generates troubleshooting-grounded remediation. Finished as a Fall 2026 course project. | Done | [repo](https://github.com/Jisobe/net_detect) |
 | N7 | 5G/RAN Root-Cause Diagnosis (TeleLogs) | RAG assistant for wireless faults (interference, handover failures, misconfiguration) grounded in the GSMA/3GPP standards corpus | Idea | — |
 | N8 | Telecom Standards RAG Q&A (TeleQnA) | RAG over the 3GPP corpus, benchmarked against TeleQnA. | Idea | — |
 | N9 | Network Intrusion Detection | ML/DL attack classifier on CICIDS2017 / UNSW-NB15 | Idea | — |
@@ -123,14 +123,14 @@ Hardware setup, topology and constraints are in the [I1 details](#i1--quant-home
 | --- | --- | --- | --- | --- |
 | GM1 | D&D Tracker | Characters, table state, map/character generators, live map mat, selectable assistance level | Idea | — |
 | GM2 | Board Game State Saver | Camera snapshots save the board state and player stats so a game can be packed up and reset later | Idea | — |
-| GM3 | Yahtzee / Farkle Aide | Reads dice, shows large-print results and valid boxes, totals score; accessibility focus | Idea | [repo](https://github.com/Jisobe/JenniferIsobe-CS898BA-Project) |
+| GM3 | Yahtzee / Farkle Aide | Reads dice, shows large-print results and valid boxes, totals score; accessibility focus. The Yahtzee version is built (RollCall); Farkle isn't started. | In progress | [repo](https://github.com/Jisobe/RollCall) |
 | GM4 | Multi-Location Chess | Scope not defined yet | Idea | — |
 
 ## Medical
 
 | ID | Project | Summary | Status | Repo |
 | --- | --- | --- | --- | --- |
-| MD1 | Health Care Charting System | Patient history with an ML model to flag trends and indicators | Idea | [repo](https://github.com/Jisobe/cs665_project3) |
+| MD1 | Health Care Charting System | Patient history with an ML model to flag trends and indicators. The charting app is built (HealthChart); the ML model isn't started. | Idea | [repo](https://github.com/Jisobe/health-chart) |
 | MD2 | Blood Loss Estimator | Track blood loss from OR feeds (sponges, collection devices, floor) | Idea | — |
 | MD3 | Surgical Tool Detection & Tracking | PyTorch + OpenCV classifier to track which instruments are used and that all leave the OR | Idea | — |
 | MD4 | Surgical Scene Segmentation | Semantic segmentation of tissue in surgical footage | Idea | — |
@@ -146,7 +146,7 @@ Hardware setup, topology and constraints are in the [I1 details](#i1--quant-home
 
 ## Roadmaps & Recommendations
 
-**Quant dev focus (year plan):** Q0 + I1 (Phase 1) → Q1 (Phase 2) → Q2 + Q3 (Phase 3) → Q4 and Q9 as stretches, with Q5 optional. Q10 runs alongside as ECON 803 coursework (break and spring); Q11 is an unscheduled follow-on. Q1 comes first because it's the project most firms expect to see.
+**Quant dev focus (year plan):** Q0 + I1 (Phase 1) → Q1 (Phase 2) → Q2 + Q3 (Phase 3) → Q4 and Q9 as stretches, with Q5 optional. Q10 runs alongside as ECON 803 coursework (break and spring); Q11 is an unscheduled follow-on. Q1 comes first because the later quant projects build on it.
 **Quant research/thesis:** Combine Q4 + Q3 (a low-latency pipeline plus a realistic simulator to test it in). To keep research open, do Q6 instead, with strong statistical discipline.
 
 **2–3 year AI-infrastructure/architecture progression:**
@@ -203,7 +203,7 @@ Hardware setup, topology and constraints are in the [I1 details](#i1--quant-home
   BIDS (buyers)
   ```
 - **Concepts:** The best bid and best ask are the "touch", and the gap between them is the spread. A new order is checked against the other side. A buy at or above the best ask (or a sell at or below the best bid) crosses and trades, and keeps matching down the book until it's filled or stops crossing. Whatever is left rests at its price. Orders can be cancelled or reduced at any time; in real markets, cancels and modifications vastly outnumber trades. Price-time priority: better prices trade first, and at the same price the earliest order trades first, so each level is a FIFO queue. A trade prints at the resting order's price, not the incoming order's.
-- **Why it matters:** an exchange's matching engine maintains this structure. Trading firms such as DRW keep their own copy for every instrument they trade, built from the exchange's raw feed. That's the "normalizer" in the DRW job posting: decode packets, then update the book. Strategies read the book to decide what to do, so it must be correct and extremely fast. Each update should take nanoseconds to low microseconds, which is why firms care about cache layout and avoiding memory allocation.
+- **Why it matters:** an exchange's matching engine maintains this structure. Trading firms keep their own copy for every instrument they trade, built from the exchange's raw feed: decode packets, then update the book. Strategies read the book to decide what to do, so it must be correct and extremely fast. Each update should take nanoseconds to low microseconds, which is why firms care about cache layout and avoiding memory allocation.
 - **How the repo maps to this:** add, cancel and reduce are the three message types a real feed sends. `BookV1` is correct but slow, because it chases pointers and allocates on every order. The project makes it faster one measured step at a time, with the Python reference and differential tests proving that each faster version behaves identically.
 - **Version 1 (1–2 weeks):** Naive `BookV1` using `std::map` price levels, `std::list` queues and a hash map by order id. Supports add, cancel, reduce/modify and execute.
 - **Feature checklist:** bid and ask price levels, limit orders, market orders, cancellations, partial fills, price-time priority, trade execution reports, logging and error handling, tests for high-volume activity.
@@ -215,7 +215,7 @@ Hardware setup, topology and constraints are in the [I1 details](#i1--quant-home
   - Branch reduction and prefetching
   - Lock-free queues
 - **Report:** Orders/sec; latency at p50, p99 and p99.9 (Google Benchmark or HdrHistogram); `perf stat` cache misses; memory usage; correctness under load.
-- **Deliverable:** A "v1 to v5" writeup of what each change bought and why. This is what interviewers ask about.
+- **Deliverable:** A "v1 to v5" writeup of what each change bought and why. The reasoning behind each step matters more than the final number.
 - **Start reading at:** `include/ob/book_v1.hpp` (rules comment), then `tests/test_book.cpp`. The repo also has `tests/diff_test.py`, `ob_bench`, `ob_replay` and `RESULTS.md`.
 - **Plan:** six weeks: v1 baseline → v2 layout → v3 tuning → v4 tail latency → SPSC queue → publish.
 - **Run it on the lab:** run the engine on bench and drive it from feed/strat over the wire, so I measure real network latency and not just in-process benchmarks (I1 weeks 6–7).
@@ -242,7 +242,7 @@ Hardware setup, topology and constraints are in the [I1 details](#i1--quant-home
 - Optimization path: PyTorch baseline → ONNX Runtime → INT8 quantization → hand-written C++ forward pass with AVX2 intrinsics.
 - Report per-prediction latency (p99/p99.9) and the accuracy lost at each step.
 - Compare GPU batch throughput (Colab/AWS) against CPU single-prediction latency, and explain why trading favors the latter.
-- Thesis version ("best fit for quant dev"): run the model on streaming order book data under tight latency budgets, and compare CPU, GPU and FPGA/quantized implementations on tail latency (p99/p99.9), not just averages. Systems depth combined with ML is rare, and it's what HFT firms look for.
+- Thesis version: run the model on streaming order book data under tight latency budgets, and compare CPU, GPU and FPGA/quantized implementations on tail latency (p99/p99.9), not just averages. It brings systems depth and ML together in one project.
 - Compare the plain, quantized and batched implementations on tail latency. Ties to my MS work. Keep it CPU-based on the lab (no CUDA there), using quantized small models, ONNX Runtime or tree models.
 
 ### Q5 · FPGA Market Data Parser / Price-Level Book
@@ -396,7 +396,7 @@ The A1181 MacBook stays off the network (A9). At 512 MB of RAM and a 32-bit CPU,
 **What the lab enables**
 - **Order book over the wire (Q1):** engine on bench, driven from feed. This gives a realistic client-server setup with measured network latency.
 - **Latency lab:** measure round-trip time and jitter between nodes. Compare TCP, UDP and UDP multicast. Use chrony, or PTP (Q8), for clock sync so one-way numbers mean something.
-- **Tail-latency tuning on bench:** `isolcpus`, CPU pinning, disabling turbo/C-states, IRQ affinity, huge pages. Measure p99/p99.9 before and after; this is exactly what comes up in interviews.
+- **Tail-latency tuning on bench:** `isolcpus`, CPU pinning, disabling turbo/C-states, IRQ affinity, huge pages. Measure p99/p99.9 before and after, and record what each setting changed.
 - **Distributed backtesting (Q3):** fan parameter sweeps out across the laptops with Redis or MPI.
 - **Monitoring:** Prometheus + Grafana on mon for latency percentiles and system metrics during runs. A portfolio-safe mirror of the MTTR/SLA dashboards from my day job, using no employer code or IP.
 - **General cluster (later):** k3s across the nodes for container orchestration experience (cloud/SRE/DevOps portfolio). MPI/OpenMP across the machines for a Beowulf-style cluster, measuring speedup and communication overhead. The mixed hardware shows real load-balancing and heterogeneity effects, which ties to ECE 794. Further out: distributed storage and a scheduling system.
@@ -417,7 +417,7 @@ The A1181 MacBook stays off the network (A9). At 512 MB of RAM and a 32-bit CPU,
 3. Docker on the default bridge network
 4. A Kubernetes pod with Guaranteed QoS (plus the static CPU manager policy to go deeper)
 
-Expect host networking to add little and the default bridge to add measurable jitter. Report whatever I find; it shows I understand why firms draw the line where they do.
+Expect host networking to add little and the default bridge to add measurable jitter. Report whatever I find, including why production systems draw the line where they do.
 
 **Limits**
 - Benchmark only on bench. The laptops' 2-core i3s throttle and share cores, so use them as clients and workers.
@@ -445,7 +445,7 @@ quant-lab/
 ### I4 · Distributed ML Training
 - Ray or Dask, Kubernetes, Docker, PyTorch across multiple machines and GPUs.
 - Experiment with data parallelism, model parallelism, gradient accumulation and checkpointing.
-- First workload: redo the 36-config RollCall fish-classifier grid search as a distributed job across the cluster. It's a natural, resume-worthy extension of work I've already done.
+- First workload: redo the 36-config fish-classifier grid search from my [computer vision coursework](https://github.com/Jisobe/computer_vision) as a distributed job across the cluster. It extends work I've already done.
 - Why: this is exactly what AI infrastructure engineers do.
 
 ### I5 · AI Infrastructure Lab / Local LLM Platform

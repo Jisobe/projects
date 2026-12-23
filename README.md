@@ -4,7 +4,7 @@ My running backlog of project ideas, from low-latency trading systems to FPGA de
 
 Most of these are still ideas. They're kept here so I can choose what to build next.
 
-![Status](https://img.shields.io/badge/now_building-Q1_order_book_·_N6_fault_diagnosis-2ea44f)
+![Status](https://img.shields.io/badge/now_building-Q1_order_book-2ea44f)
 ![Focus](https://img.shields.io/badge/focus-quant_dev_·_systems_·_ML-blue)
 
 ---
@@ -21,7 +21,6 @@ Most of these are still ideas. They're kept here so I can choose what to build n
 | ID | Project | What it is |
 | --- | --- | --- |
 | **Q1** | Limit order book and matching engine (C++) | Price-time priority book with a Python reference model and fuzzing, optimized in stages and measured at p50/p99/p99.9 |
-| **N6** | [Wired network fault diagnosis](https://github.com/Jisobe/net_detect) | A classifier predicts the fault type, then a local LLM writes remediation grounded in troubleshooting docs |
 
 ## Project areas
 
@@ -50,4 +49,5 @@ Projects link to their own repo once one exists. The order I plan to build them 
 
 ## Related
 
-- [**Portfolio**](https://jisobe.github.io/jisobe/): finished projects and background
+- [**Portfolio**](https://www.jenisobetech.com): finished projects and background
+- **Finished so far:** N6 ([net_detect](https://github.com/Jisobe/net_detect)), plus first versions of GM3 ([RollCall](https://github.com/Jisobe/RollCall)) and MD1 ([HealthChart](https://github.com/Jisobe/health-chart))

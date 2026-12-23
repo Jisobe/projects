@@ -96,15 +96,14 @@
 | Time Series | Docs | [statsmodels](https://www.statsmodels.org/) | | | ARIMA, VAR, cointegration and OLS in Python |
 | Time Series | Docs | [arch](https://arch.readthedocs.io/) | Kevin Sheppard | | GARCH models and unit-root tests in Python |
 | Time Series | Website | William & Mary ECON 408 materials | William & Mary | | Open Jupyter Book for an undergraduate time-series course; skim before relying on it |
-| Interview Prep | Book | A Practical Guide to Quantitative Finance Interviews | Xinfeng Zhou | | |
-| Interview Prep | Book | Heard on the Street | Timothy Falcon Crack | | |
-| Interview Prep | Website | Zetamac | | | Mental math |
-| Interview Prep | Website | LeetCode | | | Mediums, focused on arrays, hashing, graphs and dynamic programming |
-| Interview Prep | Website | Jane Street | | | Puzzles and their Figgie card game |
-| Interview Prep | Website | Various firm prep guides | Optiver, IMC, etc. | | Public interview-prep guides and puzzle sets |
-| Interview Prep | Website | tradermath.org | | | |
-| Interview Prep | Website | tquantvault.org | | | **verify** URL |
-| Interview Prep | Program | HRT Algo University | Hudson River Trading | | Public learning program; check what's currently offered |
+| Problem Solving | Book | A Practical Guide to Quantitative Finance Interviews | Xinfeng Zhou | | |
+| Problem Solving | Book | Heard on the Street | Timothy Falcon Crack | | |
+| Problem Solving | Website | Zetamac | | | Mental math |
+| Problem Solving | Website | LeetCode | | | Mediums, focused on arrays, hashing, graphs and dynamic programming |
+| Problem Solving | Website | Probability and logic puzzle collections | | | Monthly puzzles and strategy card games |
+| Problem Solving | Website | tradermath.org | | | |
+| Problem Solving | Website | tquantvault.org | | | **verify** URL |
+| Problem Solving | Program | Free industry-run algorithms courses | | | Check what's currently offered |
 
 - **Fin:** Day trading (Economics so far has only econometrics and time-series resources)
 
