@@ -5,6 +5,7 @@ set -e
 cd "$(dirname "$0")"
 rm -rf _site_src
 mkdir -p _site_src/assets
-cp README.md _site_src/index.md
+# The README's "Read it as a website" line is redundant on the site itself, so drop it there.
+sed '/^\*\*Read it as a website:/d' README.md > _site_src/index.md
 cp project_tracker.md resource_list.md _site_src/
 cp site_assets/* _site_src/assets/
