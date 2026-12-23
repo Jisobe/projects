@@ -1,0 +1,79 @@
+# Zensical configuration for the roadmap site: www.jenisobetech.com/projects/
+# Run ./prepare_site.sh first: it copies the Markdown files into _site_src/.
+[project]
+site_name = "Project roadmap"
+site_description = "My backlog of project ideas, from low-latency trading systems to FPGA design, homelab infrastructure and applied ML."
+site_author = "Jennifer Isobe"
+site_url = "https://www.jenisobetech.com/projects/"
+repo_url = "https://github.com/Jisobe/projects"
+repo_name = "Jisobe/projects"
+docs_dir = "_site_src"
+copyright = "© 2026 Jennifer Isobe. Names of books, courses, companies and products belong to their owners. No cookies or tracking."
+
+extra_css = ["assets/palette.css"]
+
+nav = [
+  { "Overview" = "index.md" },
+  { "Project tracker" = "project_tracker.md" },
+  { "Resources" = "resource_list.md" },
+]
+
+[project.theme]
+language = "en"
+font = false
+logo = "assets/logo.svg"
+favicon = "assets/logo.svg"
+features = [
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.instant",
+  "navigation.tabs",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/moon"
+toggle.name = "Dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/sun"
+toggle.name = "Light mode"
+
+[project.extra]
+homepage = "https://www.jenisobetech.com/"
+
+[[project.extra.social]]
+icon = "lucide/globe"
+link = "https://www.jenisobetech.com/"
+name = "Portfolio"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/Jisobe"
+name = "GitHub"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/linkedin"
+link = "https://www.linkedin.com/in/jennifer-isobe"
+name = "LinkedIn"
+
+[project.markdown_extensions]
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+# GitHub-style anchors, so README links like project_tracker.md#ai--ml keep working
+toc.slugify = { object = "pymdownx.slugs.slugify", kwds = { case = "lower" } }
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"

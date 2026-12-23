@@ -4,8 +4,10 @@ My running backlog of project ideas, from low-latency trading systems to FPGA de
 
 Most of these are still ideas. They're kept here so I can choose what to build next.
 
-![Status](https://img.shields.io/badge/now_building-Q1_order_book-2ea44f)
-![Focus](https://img.shields.io/badge/focus-quant_dev_·_systems_·_ML-blue)
+**Read it as a website: [www.jenisobetech.com/projects](https://www.jenisobetech.com/projects/)**, with search and a page for each file.
+
+![Status](https://img.shields.io/badge/now_building-Q1_order_book-0F766E)
+![Focus](https://img.shields.io/badge/focus-quant_dev_·_systems_·_ML-0F172A)
 
 ---
 

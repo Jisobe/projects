@@ -1,0 +1,125 @@
+/* Shared look for jenisobetech.com sites built with Zensical.
+   Light: slate white, navy, deep teal. Dark: obsidian, emerald.
+   Keep in sync with the copy in the notes repo (docs/assets/stylesheets/palette.css). */
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/400.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/600.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/700.css");
+
+:root {
+  --md-text-font: "Barlow";
+  --md-code-font: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #0F172A;
+  --md-primary-fg-color--light: #1E293B;
+  --md-primary-fg-color--dark: #0B0F19;
+  --md-primary-bg-color: #F8FAFC;
+  --md-primary-bg-color--light: rgba(248, 250, 252, .7);
+  --md-accent-fg-color: #0F766E;
+  --md-accent-fg-color--transparent: rgba(15, 118, 110, .1);
+  --md-default-bg-color: #F8FAFC;
+  --md-default-fg-color: #0F172A;
+  --md-default-fg-color--light: #475569;
+  --md-default-fg-color--lighter: #94A3B8;
+  --md-default-fg-color--lightest: #E2E8F0;
+  --md-typeset-color: #0F172A;
+  --md-typeset-a-color: #0F766E;
+  --md-code-bg-color: #EEF2F6;
+  --md-footer-bg-color: #0F172A;
+  --md-footer-bg-color--dark: #0B0F19;
+  --ji-plate: #FFFFFF;
+  --ji-line: #E2E8F0;
+  --ji-soft: #E6F2F1;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-hue: 222;
+  --md-primary-fg-color: #0B0F19;
+  --md-primary-fg-color--light: #111827;
+  --md-primary-fg-color--dark: #0B0F19;
+  --md-primary-bg-color: #F8FAFC;
+  --md-primary-bg-color--light: rgba(248, 250, 252, .7);
+  --md-accent-fg-color: #10B981;
+  --md-accent-fg-color--transparent: rgba(16, 185, 129, .12);
+  --md-default-bg-color: #0B0F19;
+  --md-default-bg-color--light: #111827;
+  --md-default-fg-color: #E2E8F0;
+  --md-default-fg-color--light: #94A3B8;
+  --md-default-fg-color--lighter: #64748B;
+  --md-default-fg-color--lightest: #1E293B;
+  --md-typeset-color: #E2E8F0;
+  --md-typeset-a-color: #10B981;
+  --md-code-bg-color: #111827;
+  --md-footer-bg-color: #0B0F19;
+  --md-footer-bg-color--dark: #070A12;
+  --ji-plate: #111827;
+  --ji-line: #1E293B;
+  --ji-soft: #0F2A24;
+}
+
+/* Headings in the portfolio's condensed face */
+.md-typeset h1, .md-typeset h2, .md-typeset h3, .md-header__title {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.md-typeset h1 { color: var(--md-typeset-color); font-size: 2.6em; line-height: 1.05; }
+.md-typeset h2 { font-size: 1.8em; }
+
+/* Header and tabs: hairline instead of shadow, like the portfolio */
+.md-header, .md-tabs { box-shadow: none; }
+[data-md-color-scheme="slate"] .md-header,
+[data-md-color-scheme="slate"] .md-tabs { border-bottom: 1px solid var(--ji-line); }
+
+/* Links: underline grows on hover */
+.md-typeset a {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size .25s;
+}
+.md-typeset a:hover { background-size: 100% 1px; }
+.md-typeset .headerlink { background: none; }
+.md-typeset .md-button { background-image: none; }
+
+/* Buttons, styled like the portfolio's */
+.md-typeset .md-button {
+  display: inline-block;
+  margin: 0 .5rem .5rem 0;
+  padding: .55em 1.2em;
+  border: 2px solid var(--md-accent-fg-color);
+  border-radius: 8px;
+  color: var(--md-accent-fg-color);
+  font-weight: 700;
+  transition: transform .15s, box-shadow .2s;
+}
+.md-typeset .md-button--primary {
+  background-color: var(--md-accent-fg-color);
+  color: var(--md-default-bg-color);
+}
+.md-typeset .md-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px -12px rgba(15, 23, 42, .35);
+}
+
+/* Subject cards on index pages (Material's grid cards) */
+.md-typeset .grid.cards > ul > li {
+  background: var(--ji-plate);
+  border: 1px solid var(--ji-line);
+  border-radius: 10px;
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+.md-typeset .grid.cards > ul > li:hover {
+  transform: translateY(-3px);
+  border-color: var(--md-accent-fg-color);
+  box-shadow: 0 10px 30px -12px rgba(15, 23, 42, .3);
+}
+
+/* Tables: rounded, with a soft header row */
+.md-typeset table:not([class]) { border: 1px solid var(--ji-line); border-radius: 8px; }
+.md-typeset table:not([class]) th { background: var(--ji-soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset a, .md-typeset .md-button, .md-typeset .grid.cards > ul > li { transition: none; }
+  .md-typeset .md-button:hover, .md-typeset .grid.cards > ul > li:hover { transform: none; }
+}
